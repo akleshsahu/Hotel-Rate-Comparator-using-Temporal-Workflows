@@ -1,0 +1,25 @@
+{
+  "name": "hotel-rate-comparator-temporal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Hotel Rate Comparator using Temporal Workflows, Node.js, TypeScript, and React",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n backend,worker,frontend -c blue,magenta,green \"npm run backend\" \"npm run worker\" \"npm run frontend\"",
+    "backend": "npm --workspace backend run dev",
+    "worker": "npm --workspace backend run worker",
+    "frontend": "npm --workspace frontend run dev",
+    "build": "npm --workspace backend run build && npm --workspace frontend run build",
+    "test": "npm --workspace backend test",
+    "test:unit": "npm --workspace backend run test:unit",
+    "test:workflow": "npm --workspace backend run test:workflow",
+    "temporal:up": "docker compose up -d",
+    "temporal:down": "docker compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
